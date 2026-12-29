@@ -6,7 +6,13 @@ GitHub Pages: <https://nyuriwossan.github.io/background-prompt-workshop/>
 
 ## 主な機能
 
-- 空間背景／シンプル背景の2モード
+- 空間背景／シンプル背景／背景スチル一括生成の3モード
+- **背景スチル一括生成（v3.0）**：世界観・施設・天気・時間帯を選ぶと、すべての組み合わせの英文を、日本語タイトル付きで一度に作ります
+  - 統合辞書：世界観50件・施設620件・配置物1,209件。世界観に合わせて配置物を自動で置き換えます
+  - 窓のない施設には天気・自然光を書かず、同じ内容になる組み合わせはまとめて理由を示します。配置物や「窓・開口部」の変更も反映します
+  - 選んだ配置物は、短縮版にも詳細版にも全部入ります。どの件も人物なしの背景です
+  - 自動のタイトルは20字以内・重複なし。手で直したタイトルは変えず、20字超過と重複を知らせます
+  - 1件ずつ・施設ごとの除外、個別コピー・まとめてコピー、CSV・JSON（既存2モードとは別の保存。互いに影響しません）
 - 4ステップの画面：どんな場所？ → どう見える？ → 細かく仕上げる → 生成先を選んでコピー
 - 場所の日本語検索（ひらがな・別名でも探せます）
 - **見え方の設計**：どこから見るか・何が見えるか・視線の向き・距離・高度・動き・手前の枠・画角を、場所とは別に指定
@@ -36,6 +42,8 @@ GitHub Pages: <https://nyuriwossan.github.io/background-prompt-workshop/>
 
 保存形式は v2 です（v2.2で、シンプル背景に `eventTheme`・`designProfile` を追加。v2.3で `decorSeparation` を追加。古いデータでは、イベント・テイストは「選ばない」、分けるは「オン」で補われます）。v1 の下書き・保存一覧・書き出しJSONはそのまま読み込めます（見え方は「標準」、生成先は「汎用」として補われ、従来と同じ英文になります）。初めて v2 で開いたときは、移行前のデータを `background_prompt_workshop_backup_before_v2` に控えとして残します。JSONで保存一覧を読み込むと、今の保存に追加されます（置き換えません）。
 
+背景スチル一括生成の設定は `background_prompt_workshop_stills_v1`、開いていたモードは `background_prompt_workshop_app_mode_v1` に、別に保存します（JSONの種類は `background-workshop-stills`）。
+
 ## ローカル実行
 
 Node.js 22以降が必要です。
@@ -48,7 +56,7 @@ npm run dev
 ## 検証
 
 ```bash
-npm test             # 生成・移行・矛盾制御の回帰テスト
+npm test             # 辞書の検査、既存2モードの回帰、背景スチル一括生成
 npm run build
 npm run build:pages
 ```
@@ -57,6 +65,7 @@ npm run build:pages
 
 ```bash
 python3 tests/e2e/ui-smoke.py http://localhost:8765/background-prompt-workshop/
+python3 tests/e2e/stills-smoke.py http://localhost:8765/background-prompt-workshop/
 ```
 
 ## GitHub Pages
@@ -68,3 +77,9 @@ python3 tests/e2e/ui-smoke.py http://localhost:8765/background-prompt-workshop/
 `app/lib/seasonal-data.ts` の新規モチーフは、すべて `validation: "unverified"`（PIXAI・NovelAIでの実生成は未検証）です。実画像で確かめたものから `"tested"` に書き換えてください。
 
 人物への混入リスク（`fusion`）は仮説として登録しています。実画像で起きた事象だけ `fusion.observed` に日付と生成先を記録しています（2026-10-30 NovelAI：ジャック・オ・ランタン、キャンドル、短冊、笹、月）。
+
+## 背景スチル一括生成の辞書について
+
+正本は `dictionary/stills/`（世界観・施設・配置物・プリセット・置き換え規則）です。直したら `node scripts/build-stills-data.mjs` で画面用の `app/lib/stills/dictionary.json` を作り直してください（`npm test` がずれを検出します）。仕様は `docs/stills-spec.md` にあります。
+
+辞書の英文は、PixAI・NovelAIでの実生成は未検証です。

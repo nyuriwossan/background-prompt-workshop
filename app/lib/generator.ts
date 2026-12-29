@@ -9,10 +9,10 @@ import type { ViewOption, ViewState } from "./view-data.ts";
 type AnyOption = Option | ViewOption;
 const en = (list: AnyOption[], id: string) => list.find((item) => item.id === id)?.en || "";
 const words = (list: AnyOption[], ids: string[]) => ids.map((id) => en(list, id)).filter(Boolean);
-const joinNatural = (items: string[]) => items.length < 2 ? items[0] || "" : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+export const joinNatural = (items: string[]) => items.length < 2 ? items[0] || "" : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 const cap = (value: string) => value ? value[0].toUpperCase() + value.slice(1) : value;
 const article = (phrase: string) => `${/^[aeiou]/i.test(phrase) ? "an" : "a"} ${phrase}`;
-const sentence = (value: string) => value ? `${cap(value.replace(/[,. ]+$/, ""))}.` : "";
+export const sentence = (value: string) => value ? `${cap(value.replace(/[,. ]+$/, ""))}.` : "";
 
 /** タグ系向け：自然文の句から冠詞・前置詞を外して短い句にする */
 const LEADING = /^(?:a|an|the|at|in|during|under|with|lit from|the soft glow of|the glow of|the sparkle of|the orange glow of)\s+/i;
@@ -27,7 +27,7 @@ const tagOf = (list: AnyOption[], id: string) => {
   return typeof item.tag === "string" ? item.tag : item.en ? tagify(item.en) : "";
 };
 const tagsOf = (list: AnyOption[], ids: string[]) => ids.map((id) => tagOf(list, id)).filter(Boolean);
-const uniqueTags = (items: string[]) => {
+export const uniqueTags = (items: string[]) => {
   const seen = new Set<string>();
   return items.flatMap((item) => item.split(/,\s*/)).map((item) => item.trim()).filter((item) => {
     const key = item.toLowerCase();
@@ -201,8 +201,8 @@ export type PromptResult = {
   notes: string[];
 };
 
-const PERSPECTIVE_NATURAL: Record<string, string> = { eye_level: "seen at eye level", low_angle: "seen from a low angle", high_angle: "seen from a high angle", wide: "shown in a wide establishing view" };
-const PERSPECTIVE_TAG: Record<string, string> = { eye_level: "eye level", low_angle: "from below", high_angle: "from above", wide: "wide shot" };
+export const PERSPECTIVE_NATURAL: Record<string, string> = { eye_level: "seen at eye level", low_angle: "seen from a low angle", high_angle: "seen from a high angle", wide: "shown in a wide establishing view" };
+export const PERSPECTIVE_TAG: Record<string, string> = { eye_level: "eye level", low_angle: "from below", high_angle: "from above", wide: "wide shot" };
 const RELATION_TAG: Record<string, string> = { character_focus: "", balanced: "detailed background", background_focus: "scenery, detailed background", background_only: "no humans, scenery" };
 const DIRECTION_TAG: Record<string, string> = { front: "front lighting", side: "side lighting", back: "backlighting", top: "overhead lighting", scattered: "scattered light" };
 const BLEND_TAG: Record<string, string> = { soft_blur: "depth of field", atmospheric: "atmospheric perspective", clear: "" };
@@ -481,7 +481,7 @@ export const negativeOptions = [
   { id: "clutter", label: "ごちゃつき", tag: "cluttered background", natural: "cluttered background" },
 ];
 
-export function negativeSupport(state: BackgroundState): { supported: boolean; label: string; reason: string } {
+export function negativeSupport(state: Pick<BackgroundState, "target">): { supported: boolean; label: string; reason: string } {
   const t = state.target;
   if (t.platform === "novelai") return { supported: true, label: "Undesired Content", reason: "NovelAIのUndesired Content欄に貼ります。既存のUCプリセットと併用できます。" };
   if (t.platform === "pixai" && t.pixaiModel === "tag") return { supported: true, label: "ネガティブプロンプト", reason: "PIXAIのネガティブプロンプト欄に貼ります。" };

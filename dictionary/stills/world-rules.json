@@ -1,0 +1,1241 @@
+{
+ "schemaVersion": "phase1-1",
+ "worldGroups": {
+  "jpo": [
+   "heian_aristocratic",
+   "medieval_japan_samurai",
+   "sengoku_castle_town",
+   "edo_townspeople",
+   "yokai_folklore"
+  ]
+ },
+ "avoid": {
+  "heian_aristocratic": [
+   "chest_of_drawers",
+   "conference_table",
+   "dining_table",
+   "folding_table",
+   "long_banquet_table",
+   "potted_plant",
+   "reading_table",
+   "wooden_chair"
+  ],
+  "medieval_japan_samurai": [
+   "chest_of_drawers",
+   "conference_table",
+   "dining_table",
+   "folding_table",
+   "long_banquet_table",
+   "potted_plant",
+   "reading_table",
+   "wooden_chair"
+  ],
+  "sengoku_castle_town": [
+   "chest_of_drawers",
+   "conference_table",
+   "dining_table",
+   "folding_table",
+   "long_banquet_table",
+   "potted_plant",
+   "reading_table",
+   "wooden_chair"
+  ],
+  "edo_townspeople": [
+   "chest_of_drawers",
+   "conference_table",
+   "dining_table",
+   "folding_table",
+   "long_banquet_table",
+   "potted_plant",
+   "reading_table",
+   "wooden_chair"
+  ],
+  "yokai_folklore": [
+   "chest_of_drawers",
+   "conference_table",
+   "dining_table",
+   "folding_table",
+   "long_banquet_table",
+   "potted_plant",
+   "reading_table",
+   "wooden_chair"
+  ],
+  "space_opera": [
+   "bookshelf",
+   "brass_chandelier",
+   "brick_wall",
+   "bronze_bell",
+   "chandelier",
+   "chest_of_drawers",
+   "dining_table",
+   "double_door",
+   "exposed_beams",
+   "fireplace",
+   "fireplace_marble",
+   "framed_painting",
+   "grain_sack",
+   "heavy_curtain",
+   "long_banquet_table",
+   "pendant_lamp",
+   "plaster_wall",
+   "reading_table",
+   "sideboard_cupboard",
+   "sliding_door",
+   "stone_fireplace",
+   "stone_wall",
+   "wainscoting",
+   "wall_air_conditioner",
+   "wardrobe",
+   "window_curtains",
+   "wood_paneling",
+   "wooden_chair",
+   "wooden_crate",
+   "wooden_floorboards",
+   "wooden_workbench",
+   "woven_basket"
+  ],
+  "hard_sf_space": [
+   "bookshelf",
+   "brass_chandelier",
+   "brick_wall",
+   "bronze_bell",
+   "chandelier",
+   "chest_of_drawers",
+   "dining_table",
+   "double_door",
+   "exposed_beams",
+   "fireplace",
+   "fireplace_marble",
+   "framed_painting",
+   "grain_sack",
+   "heavy_curtain",
+   "long_banquet_table",
+   "pendant_lamp",
+   "plaster_wall",
+   "reading_table",
+   "sideboard_cupboard",
+   "sliding_door",
+   "stone_fireplace",
+   "stone_wall",
+   "wainscoting",
+   "wall_air_conditioner",
+   "wardrobe",
+   "window_curtains",
+   "wood_paneling",
+   "wooden_chair",
+   "wooden_crate",
+   "wooden_floorboards",
+   "wooden_workbench",
+   "woven_basket"
+  ],
+  "planetary_colony": [
+   "bookshelf",
+   "brass_chandelier",
+   "brick_wall",
+   "bronze_bell",
+   "chandelier",
+   "chest_of_drawers",
+   "dining_table",
+   "double_door",
+   "exposed_beams",
+   "fireplace",
+   "fireplace_marble",
+   "framed_painting",
+   "grain_sack",
+   "heavy_curtain",
+   "long_banquet_table",
+   "pendant_lamp",
+   "plaster_wall",
+   "reading_table",
+   "sideboard_cupboard",
+   "sliding_door",
+   "stone_fireplace",
+   "stone_wall",
+   "wainscoting",
+   "wall_air_conditioner",
+   "wardrobe",
+   "window_curtains",
+   "wood_paneling",
+   "wooden_chair",
+   "wooden_crate",
+   "wooden_floorboards",
+   "wooden_workbench",
+   "woven_basket"
+  ],
+  "underwater_civilization": [
+   "fireplace",
+   "fireplace_marble",
+   "stone_fireplace",
+   "window_curtains"
+  ],
+  "medieval_western_europe": [
+   "sofa"
+  ],
+  "early_modern_maritime": [
+   "sofa"
+  ],
+  "folk_horror_western": [
+   "sofa"
+  ],
+  "high_fantasy": [
+   "sofa"
+  ],
+  "dark_fantasy": [
+   "sofa"
+  ],
+  "grimdark_fantasy": [
+   "sofa"
+  ],
+  "sword_and_sorcery": [
+   "sofa"
+  ],
+  "otherworld_isekai": [
+   "sofa"
+  ]
+ },
+ "substitutions": {
+  "fluorescent_light": {
+   "jp": "andon_lantern",
+   "jpm": "pendant_lamp",
+   "ind": "wall_sconce",
+   "west": "wall_torch",
+   "ant": "oil_lamp",
+   "cn": "red_paper_lantern",
+   "fan": "magic_lantern",
+   "sf": "led_strip_light",
+   "old": "candle_stand"
+  },
+  "ceiling_light": {
+   "jp": "andon_lantern",
+   "jpm": "pendant_lamp",
+   "ind": "chandelier",
+   "west": "candelabra",
+   "ant": "oil_lamp",
+   "cn": "red_paper_lantern",
+   "fan": "magic_lantern",
+   "sf": "led_strip_light",
+   "old": "candle_stand"
+  },
+  "bare_fluorescent_tube": {
+   "jp": "candle_stand",
+   "ind": "oil_lamp",
+   "west": "wall_torch",
+   "ant": "oil_lamp",
+   "fan": "wall_torch",
+   "sf": "led_strip_light",
+   "old": "candle_stand"
+  },
+  "desk_lamp": {
+   "jp": "andon_lantern",
+   "jpm": "banker_lamp",
+   "retro": "banker_lamp",
+   "ind": "oil_lamp",
+   "ant": "oil_lamp",
+   "sf": "led_strip_light",
+   "old": "candle_stand"
+  },
+  "table_lamp": {
+   "jp": "andon_lantern",
+   "ind": "oil_lamp",
+   "ant": "oil_lamp",
+   "sf": "led_strip_light",
+   "old": "candle_stand"
+  },
+  "banker_lamp": {
+   "jp": "andon_lantern",
+   "ant": "oil_lamp",
+   "sf": "led_strip_light",
+   "old": "candle_stand"
+  },
+  "floor_lamp": {
+   "jp": "andon_lantern",
+   "ind": "candelabra",
+   "sf": "led_strip_light",
+   "old": "candle_stand"
+  },
+  "pendant_lamp": {
+   "jp": "andon_lantern",
+   "west": "candelabra",
+   "ant": "oil_lamp",
+   "cn": "red_paper_lantern",
+   "fan": "magic_lantern",
+   "sf": "led_strip_light",
+   "old": "candle_stand"
+  },
+  "wall_sconce": {
+   "jp": "andon_lantern",
+   "sf": "led_strip_light",
+   "old": "candle_stand"
+  },
+  "street_lamp": {
+   "jp": "chochin_paper_lantern",
+   "ind": "gas_lamp",
+   "west": "wall_torch",
+   "ant": "bronze_brazier",
+   "cn": "stone_lantern",
+   "fan": "magic_lantern",
+   "sf": "led_strip_light"
+  },
+  "gas_lamp": {
+   "jp": "stone_lantern",
+   "fan": "magic_lantern",
+   "west": "wall_torch",
+   "mod": "street_lamp",
+   "sf": "led_strip_light"
+  },
+  "stage_light": {
+   "old": "candle_stand",
+   "fan": "magic_lantern",
+   "west": "candelabra",
+   "ind": "wall_sconce",
+   "sf": "led_strip_light"
+  },
+  "spotlight": {
+   "old": "candle_stand",
+   "ind": "wall_sconce",
+   "sf": "led_strip_light"
+  },
+  "led_strip_light": {
+   "jp": "andon_lantern",
+   "retro": "pendant_lamp",
+   "ind": "oil_lamp",
+   "old": "candle_stand"
+  },
+  "string_lights": {
+   "jp": "chochin_paper_lantern",
+   "ind": "oil_lamp",
+   "cn": "red_paper_lantern",
+   "fan": "magic_lantern",
+   "old": "bunting_flags"
+  },
+  "exit_sign": {
+   "sf": "status_light_panel"
+  },
+  "emergency_light": {
+   "sf": "status_light_panel",
+   "ind": "oil_lamp",
+   "old": "wall_torch"
+  },
+  "emergency_beacon": {
+   "sf": "status_light_panel"
+  },
+  "searchlight": {
+   "jp": "kagari_brazier",
+   "ind": "oil_lamp",
+   "west": "iron_brazier",
+   "fan": "iron_brazier",
+   "ant": "bronze_brazier",
+   "cn": "bronze_brazier"
+  },
+  "neon_sign": {
+   "jp": "chochin_paper_lantern",
+   "ind": "wooden_signboard",
+   "cn": "red_paper_lantern",
+   "old": "wooden_signboard",
+   "sf": "holographic_display"
+  },
+  "kerosene_lantern": {
+   "jp": "andon_lantern",
+   "ant": "oil_lamp",
+   "cn": "candle_stand",
+   "fan": "magic_lantern",
+   "old": "candle_stand",
+   "sf": "led_strip_light"
+  },
+  "wall_torch": {
+   "mod": "wall_sconce",
+   "sf": "led_strip_light",
+   "ind": "oil_lamp"
+  },
+  "candelabra": {
+   "jp": "andon_lantern",
+   "cn": "candle_stand",
+   "sf": "led_strip_light"
+  },
+  "chandelier": {
+   "jp": "andon_lantern",
+   "cn": "red_paper_lantern",
+   "sf": "led_strip_light",
+   "west": "candelabra"
+  },
+  "iron_brazier": {
+   "jp": "kagari_brazier",
+   "ant": "bronze_brazier",
+   "cn": "bronze_brazier",
+   "mod": "oil_lamp",
+   "ind": "oil_lamp"
+  },
+  "bronze_brazier": {
+   "jp": "kagari_brazier",
+   "west": "iron_brazier",
+   "fan": "iron_brazier",
+   "ind": "candelabra",
+   "mod": "candelabra",
+   "sf": "led_strip_light"
+  },
+  "andon_lantern": {
+   "mod": "floor_lamp",
+   "cn": "candle_stand",
+   "sf": "led_strip_light"
+  },
+  "oil_lamp": {
+   "jp": "andon_lantern",
+   "mod": "table_lamp",
+   "sf": "led_strip_light",
+   "old": "candle_stand",
+   "cn": "candle_stand"
+  },
+  "refrigerator": {
+   "jp": "kamado_water_jar",
+   "jpm": "kitchen_cabinet",
+   "ind": "kitchen_cabinet",
+   "sf": "nutrient_dispenser",
+   "old": "wooden_barrel"
+  },
+  "microwave_oven": {
+   "jp": "woven_basket",
+   "ind": "woven_basket",
+   "sf": "nutrient_dispenser",
+   "old": "woven_basket"
+  },
+  "rice_cooker": {
+   "jp": "rice_bag",
+   "ind": "cooking_pot",
+   "old": "cooking_pot"
+  },
+  "gas_stove": {
+   "jp": "kamado_stove",
+   "jpm": "kamado_stove",
+   "ind": "wood_stove",
+   "west": "stone_fireplace",
+   "ant": "clay_hearth_oven",
+   "cn": "kamado_stove",
+   "sf": "nutrient_dispenser",
+   "fan": "stone_fireplace",
+   "old": "clay_hearth_oven"
+  },
+  "kitchen_sink": {
+   "jp": "wooden_bucket",
+   "sf": "stainless_worktable",
+   "old": "wooden_bucket"
+  },
+  "kitchen_cabinet": {
+   "jp": "tansu_chest",
+   "sf": "storage_lockers_sf",
+   "old": "supply_shelves"
+  },
+  "espresso_machine": {
+   "ind": "stovetop_kettle",
+   "jp": "tea_kettle",
+   "sf": "nutrient_dispenser",
+   "old": "cooking_pot"
+  },
+  "coffee_maker": {
+   "jp": "tea_kettle",
+   "sf": "nutrient_dispenser",
+   "old": "cooking_pot"
+  },
+  "coffee_cups": {
+   "jp": "tea_cups_set"
+  },
+  "glass_dome": {
+   "old": "dome_ceiling",
+   "ant": "dome_ceiling"
+  },
+  "washing_machine": {
+   "jp": "wooden_bucket",
+   "ind": "wooden_bucket",
+   "old": "wooden_bucket"
+  },
+  "clothes_dryer": {
+   "old": "clothes_drying_rack",
+   "ind": "clothes_drying_rack"
+  },
+  "television": {
+   "jpm": "radio_transceiver",
+   "retro": "radio_transceiver",
+   "jp": "byobu_screen",
+   "west": "stone_fireplace",
+   "ind": "antique_clock",
+   "ant": "floor_cushion",
+   "cn": "byobu_screen",
+   "fan": "stone_fireplace",
+   "sf": "holographic_display"
+  },
+  "crt_tv": {
+   "sf": "holographic_display",
+   "ind": "antique_clock"
+  },
+  "wall_air_conditioner": {
+   "sf": "air_vent",
+   "retro": "electric_fan",
+   "jpm": "electric_fan"
+  },
+  "electric_fan": {
+   "jp": "bamboo_blind_sudare",
+   "jpm": "bamboo_blind_sudare"
+  },
+  "desktop_computer": {
+   "retro": "typewriter",
+   "jpm": "typewriter",
+   "ind": "typewriter",
+   "jp": "open_book",
+   "sf": "control_console",
+   "old": "open_book"
+  },
+  "laptop_on_desk": {
+   "retro": "typewriter",
+   "ind": "typewriter",
+   "old": "open_book",
+   "sf": "holographic_display",
+   "jpm": "typewriter"
+  },
+  "printer": {
+   "sf": "control_console",
+   "ind": "typewriter"
+  },
+  "copier_machine": {
+   "retro": "typewriter",
+   "jpm": "typewriter",
+   "ind": "typewriter"
+  },
+  "projector": {
+   "retro": "presentation_screen"
+  },
+  "whiteboard": {
+   "retro": "blackboard",
+   "jpm": "blackboard",
+   "ind": "blackboard",
+   "sf": "holographic_display",
+   "fan": "blackboard"
+  },
+  "office_desk": {
+   "jp": "desk",
+   "ind": "desk",
+   "old": "desk",
+   "sf": "control_console"
+  },
+  "office_chair": {
+   "jp": "zabuton_cushion",
+   "ind": "wooden_chair",
+   "old": "wooden_chair",
+   "sf": "captains_chair",
+   "cn": "wooden_chair"
+  },
+  "executive_desk": {
+   "jp": "desk",
+   "old": "antique_writing_desk",
+   "ant": "desk",
+   "sf": "control_console",
+   "cn": "desk"
+  },
+  "armchair": {
+   "jp": "zabuton_cushion",
+   "ant": "floor_cushion",
+   "old": "wooden_chair",
+   "cn": "floor_cushion",
+   "sf": "curved_bench"
+  },
+  "sofa": {
+   "jp": "zabuton_cushion",
+   "ant": "floor_cushion",
+   "west": "bench",
+   "cn": "floor_cushion",
+   "sf": "curved_bench"
+  },
+  "coffee_table": {
+   "jp": "chabudai_low_table",
+   "cn": "lacquered_tea_table",
+   "ant": "side_table",
+   "west": "side_table",
+   "old": "side_table"
+  },
+  "leather_sofa": {
+   "jp": "zabuton_cushion",
+   "ant": "floor_cushion",
+   "old": "armchair",
+   "sf": "curved_bench",
+   "fan": "armchair"
+  },
+  "filing_cabinet": {
+   "jp": "tansu_chest",
+   "cn": "scroll_rack",
+   "ant": "scroll_rack",
+   "fan": "scroll_rack",
+   "sf": "storage_lockers_sf",
+   "old": "bookshelf"
+  },
+  "locker": {
+   "jp": "tansu_chest",
+   "old": "wooden_chest",
+   "sf": "storage_lockers_sf",
+   "west": "wooden_chest",
+   "ant": "woven_basket"
+  },
+  "wardrobe": {
+   "jp": "tansu_chest",
+   "old": "chest_of_drawers",
+   "sf": "storage_lockers_sf"
+  },
+  "nightstand": {
+   "jp": "side_table",
+   "cn": "side_table",
+   "ant": "side_table",
+   "sf": "side_table",
+   "old": "side_table"
+  },
+  "single_bed": {
+   "jp": "futon_bedding",
+   "west": "rustic_wooden_bed",
+   "ant": "rustic_wooden_bed",
+   "cn": "rustic_wooden_bed",
+   "sf": "sleep_pods",
+   "old": "rustic_wooden_bed"
+  },
+  "double_bed": {
+   "jp": "futon_bedding",
+   "old": "rustic_wooden_bed",
+   "sf": "sleep_pods"
+  },
+  "bunk_bed": {
+   "jp": "futon_bedding",
+   "sf": "sleep_pods"
+  },
+  "rustic_wooden_bed": {
+   "jp": "futon_bedding",
+   "mod": "single_bed",
+   "sf": "sleep_pods"
+  },
+  "canopy_bed": {
+   "jp": "futon_bedding",
+   "mod": "double_bed",
+   "ind": "double_bed",
+   "sf": "sleep_pods"
+  },
+  "window_curtains": {
+   "jp": "shoji_screen",
+   "cn": "silk_curtains",
+   "ant": "silk_curtains",
+   "fan": "heavy_curtain",
+   "sf": "metal_wall_panels",
+   "old": "window_frame"
+  },
+  "heavy_curtain": {
+   "jp": "byobu_screen",
+   "ant": "silk_curtains",
+   "sf": "metal_wall_panels"
+  },
+  "velvet_drapes": {
+   "fan": "heavy_curtain",
+   "cn": "silk_curtains",
+   "ant": "silk_curtains",
+   "jp": "byobu_screen",
+   "sf": "metal_wall_panels"
+  },
+  "carpet_rug": {
+   "jp": "tatami_mat"
+  },
+  "patterned_carpet": {
+   "old": "carpet_rug",
+   "fan": "carpet_rug",
+   "sf": "metal_grating",
+   "ant": "carpet_rug"
+  },
+  "wall_clock": {
+   "jp": "hourglass",
+   "ind": "antique_clock",
+   "old": "hourglass",
+   "sf": "holographic_display",
+   "jpm": "antique_clock"
+  },
+  "antique_clock": {
+   "old": "hourglass",
+   "jp": "hourglass",
+   "fan": "hourglass",
+   "sf": "holographic_display"
+  },
+  "fire_extinguisher": {
+   "sf": "oxygen_tank_rack"
+  },
+  "trash_bin": {
+   "old": "wooden_bucket"
+  },
+  "storage_box": {
+   "old": "wooden_chest"
+  },
+  "cardboard_box": {
+   "old": "wooden_crate",
+   "ind": "wooden_crate",
+   "sf": "metal_cargo_case",
+   "jp": "wooden_crate"
+  },
+  "metal_oil_drum": {
+   "old": "wooden_barrel",
+   "ind": "wooden_barrel"
+  },
+  "metal_cargo_case": {
+   "old": "wooden_crate",
+   "ind": "wooden_crate"
+  },
+  "warehouse_rack": {
+   "old": "supply_shelves",
+   "ind": "supply_shelves"
+  },
+  "pallet_stack": {
+   "old": "wooden_crate",
+   "jp": "wooden_crate"
+  },
+  "forklift": {
+   "ind": "wooden_cart",
+   "old": "wooden_cart",
+   "sf": "maintenance_robot"
+  },
+  "suitcase": {
+   "old": "wooden_chest",
+   "jp": "woven_basket",
+   "sf": "metal_cargo_case"
+  },
+  "backpack": {
+   "old": "woven_basket",
+   "sf": "storage_lockers_sf"
+  },
+  "plastic_chair": {
+   "jp": "zabuton_cushion",
+   "old": "stool",
+   "ind": "wooden_chair",
+   "sf": "stool"
+  },
+  "folding_chairs": {
+   "jp": "zabuton_cushion",
+   "old": "bench",
+   "ind": "wooden_chair",
+   "sf": "plastic_chair"
+  },
+  "booth_seat": {
+   "old": "bench",
+   "sf": "curved_bench",
+   "jp": "zabuton_cushion"
+  },
+  "bar_stool": {
+   "old": "stool",
+   "jp": "zabuton_cushion"
+  },
+  "bar_counter_equipment": {
+   "old": "rustic_bar_counter",
+   "sf": "counter_table",
+   "jp": "counter_table",
+   "west": "rustic_bar_counter"
+  },
+  "round_cafe_table": {
+   "old": "dining_table",
+   "jp": "chabudai_low_table",
+   "sf": "round_chrome_table"
+  },
+  "round_chrome_table": {
+   "ind": "round_cafe_table",
+   "old": "dining_table"
+  },
+  "reception_desk": {
+   "old": "counter_table",
+   "jp": "counter_table",
+   "west": "rustic_bar_counter"
+  },
+  "waiting_row_seats": {
+   "old": "bench",
+   "ind": "bench",
+   "jp": "zabuton_cushion"
+  },
+  "school_desk": {
+   "west": "classic_school_desk",
+   "fan": "classic_school_desk",
+   "ind": "classic_school_desk",
+   "jpm": "classic_school_desk",
+   "jp": "chabudai_low_table",
+   "old": "desk"
+  },
+  "school_chair": {
+   "old": "wooden_chair",
+   "fan": "wooden_chair",
+   "jpm": "wooden_chair"
+  },
+  "blackboard": {
+   "jp": "kakejiku_hanging_scroll",
+   "cn": "kakejiku_hanging_scroll",
+   "old": "wall_map",
+   "sf": "holographic_display"
+  },
+  "bulletin_board": {
+   "jp": "wooden_signboard",
+   "old": "quest_board",
+   "sf": "holographic_display",
+   "fan": "quest_board"
+  },
+  "magazine_rack": {
+   "old": "bookshelf"
+  },
+  "glass_partition": {
+   "jp": "shoji_screen",
+   "old": "double_door",
+   "ind": "double_door",
+   "west": "double_door",
+   "cn": "carved_wooden_screen"
+  },
+  "glass_display_case": {
+   "old": "supply_shelves",
+   "fan": "glass_cabinet",
+   "west": "supply_shelves",
+   "sf": "holographic_display"
+  },
+  "glass_cabinet": {
+   "old": "supply_shelves",
+   "sf": "storage_lockers_sf"
+  },
+  "store_display_shelf": {
+   "old": "supply_shelves",
+   "ind": "supply_shelves"
+  },
+  "linoleum_tile": {
+   "jp": "wooden_floorboards",
+   "ind": "wooden_floorboards",
+   "old": "stone_floor_tiles",
+   "sf": "metal_grating",
+   "fan": "stone_floor_tiles"
+  },
+  "ceramic_tiles": {
+   "jp": "wooden_floorboards",
+   "old": "stone_floor_tiles",
+   "sf": "metal_wall_panels",
+   "ant": "mosaic_tiles"
+  },
+  "terrazzo_floor": {
+   "ind": "marble_floor",
+   "old": "stone_floor_tiles",
+   "sf": "metal_grating",
+   "ant": "marble_floor",
+   "jp": "wooden_floorboards"
+  },
+  "concrete_wall": {
+   "jp": "plaster_wall",
+   "ind": "brick_wall",
+   "old": "stone_wall"
+  },
+  "concrete_pillars": {
+   "ant": "stone_pillar",
+   "west": "stone_pillar",
+   "fan": "stone_pillar",
+   "old": "stone_pillar"
+  },
+  "metal_grating": {
+   "old": "stone_floor_tiles",
+   "west": "stone_floor_tiles"
+  },
+  "metal_catwalk": {
+   "old": "wooden_floorboards"
+  },
+  "metal_shutter": {
+   "ind": "double_door",
+   "old": "wooden_gate",
+   "sf": "pressure_door"
+  },
+  "heavy_steel_door": {
+   "west": "double_door",
+   "fan": "double_door",
+   "old": "wooden_gate"
+  },
+  "pipes_and_valves": {
+   "jp": "wooden_pillar",
+   "west": "stone_wall",
+   "fan": "stone_wall",
+   "old": "stone_wall"
+  },
+  "asphalt_road": {
+   "jp": "dirt_farm_path",
+   "jpm": "gravel_path",
+   "ind": "cobblestone_paving",
+   "west": "cobblestone_paving",
+   "ant": "stone_floor_tiles",
+   "cn": "stone_floor_tiles",
+   "fan": "cobblestone_paving",
+   "old": "dirt_farm_path",
+   "sf": "metal_grating"
+  },
+  "cobblestone_paving": {
+   "jp": "stone_floor_tiles",
+   "cn": "stone_floor_tiles",
+   "sf": "metal_grating"
+  },
+  "road_sign": {
+   "old": "signpost_wooden",
+   "ind": "signpost_wooden",
+   "jp": "signpost_wooden"
+  },
+  "guardrail": {
+   "old": "wooden_fence",
+   "ind": "wooden_fence",
+   "jp": "wooden_fence"
+  },
+  "chain_link_fence": {
+   "jp": "wooden_fence",
+   "ind": "wrought_iron_railing",
+   "old": "wooden_fence"
+  },
+  "wrought_iron_railing": {
+   "old": "wooden_fence",
+   "jp": "wooden_fence",
+   "fan": "wooden_fence"
+  },
+  "railing_steel": {
+   "old": "balustrade",
+   "jp": "balustrade"
+  },
+  "utility_pole": {
+   "sf": "satellite_dish"
+  },
+  "compact_car": {
+   "ind": "horse_carriage",
+   "old": "wooden_cart",
+   "jp": "wooden_cart",
+   "sf": "hover_bike"
+  },
+  "abandoned_vehicles": {
+   "old": "wooden_cart",
+   "ind": "horse_carriage"
+  },
+  "bicycle": {
+   "old": "wooden_cart",
+   "jp": "wooden_cart"
+  },
+  "vending_machine": {
+   "sf": "nutrient_dispenser"
+  },
+  "market_stalls": {
+   "sf": "info_kiosk"
+  },
+  "awning": {
+   "jp": "noren_curtain",
+   "sf": "metal_catwalk"
+  },
+  "shop_fronts": {
+   "old": "low_houses",
+   "jp": "wooden_townhouses",
+   "fan": "half_timbered_houses",
+   "west": "half_timbered_houses"
+  },
+  "park_bench": {
+   "old": "bench",
+   "jp": "bench",
+   "sf": "curved_bench",
+   "cn": "bench",
+   "ant": "bench"
+  },
+  "stone_fireplace": {
+   "jp": "irori_hearth",
+   "ant": "bronze_brazier",
+   "cn": "bronze_brazier",
+   "mod": "fireplace",
+   "sf": "holographic_display"
+  },
+  "fireplace": {
+   "jp": "irori_hearth",
+   "ant": "bronze_brazier",
+   "west": "stone_fireplace",
+   "sf": "holographic_display"
+  },
+  "fireplace_marble": {
+   "jp": "irori_hearth",
+   "ant": "bronze_brazier",
+   "fan": "stone_fireplace",
+   "west": "stone_fireplace"
+  },
+  "double_door": {
+   "jp": "sliding_door",
+   "sf": "pressure_door"
+  },
+  "iron_gate": {
+   "jp": "wooden_gate",
+   "old": "wooden_gate"
+  },
+  "stone_pillar": {
+   "jp": "wooden_pillar",
+   "sf": "metal_wall_panels",
+   "cn": "vermilion_pillar"
+  },
+  "marble_column": {
+   "jp": "wooden_pillar",
+   "cn": "vermilion_pillar",
+   "sf": "metal_wall_panels",
+   "ind": "column"
+  },
+  "marble_floor": {
+   "jp": "wooden_floorboards",
+   "sf": "metal_grating"
+  },
+  "wall_tapestry": {
+   "jp": "kakejiku_hanging_scroll",
+   "sf": "holographic_display",
+   "cn": "kakejiku_hanging_scroll"
+  },
+  "heraldic_banner": {
+   "jp": "nobori_banner",
+   "ant": "wall_tapestry",
+   "cn": "wall_tapestry",
+   "ind": "wall_tapestry",
+   "mod": "wall_tapestry"
+  },
+  "framed_painting": {
+   "jp": "kakejiku_hanging_scroll",
+   "cn": "kakejiku_hanging_scroll",
+   "ant": "wall_tapestry",
+   "west": "wall_tapestry",
+   "sf": "holographic_display",
+   "old": "wall_tapestry"
+  },
+  "photograph_frames": {
+   "jp": "ikebana_arrangement",
+   "old": "ceramic_vase"
+  },
+  "wood_paneling": {
+   "jp": "plaster_wall",
+   "ant": "plaster_wall",
+   "cn": "plaster_wall",
+   "sf": "metal_wall_panels"
+  },
+  "wainscoting": {
+   "jp": "plaster_wall",
+   "ant": "mosaic_tiles",
+   "cn": "plaster_wall",
+   "sf": "metal_wall_panels",
+   "fan": "wood_paneling"
+  },
+  "stained_glass_window": {
+   "jp": "round_window",
+   "ant": "mosaic_tiles",
+   "sf": "holographic_display"
+  },
+  "pew_bench": {
+   "jp": "zabuton_cushion",
+   "ant": "bench",
+   "sf": "bench"
+  },
+  "wooden_chest": {
+   "jp": "tansu_chest",
+   "cn": "chest_of_drawers",
+   "mod": "storage_box",
+   "ant": "woven_basket",
+   "sf": "metal_cargo_case"
+  },
+  "weapon_rack": {
+   "sf": "metal_cargo_case",
+   "ant": "round_shield",
+   "mod": "locker",
+   "fut": "metal_cargo_case"
+  },
+  "armor_display": {
+   "jp": "armor_display_japanese",
+   "ant": "round_shield",
+   "cn": "weapon_rack"
+  },
+  "castle_walls": {
+   "jp": "stone_wall",
+   "ant": "stone_wall",
+   "cn": "stone_wall",
+   "sf": "metal_wall_panels"
+  },
+  "globe": {
+   "jp": "wall_map",
+   "old": "parchment_map",
+   "ant": "wall_map",
+   "sf": "star_map_display",
+   "cn": "wall_map"
+  },
+  "parchment_map": {
+   "jp": "wall_map",
+   "cn": "wall_map",
+   "mod": "wall_map",
+   "sf": "star_map_display",
+   "ind": "wall_map"
+  },
+  "grimoire_spell_book": {
+   "mod": "antique_books",
+   "ind": "antique_books",
+   "old": "antique_books",
+   "sf": "holographic_display"
+  },
+  "potion_bottles": {
+   "mod": "glass_bottles",
+   "old": "glass_bottles"
+  },
+  "nutrient_tank": {
+   "mod": "glass_cabinet",
+   "ind": "glass_cabinet"
+  },
+  "lab_bench": {
+   "jp": "wooden_workbench",
+   "old": "wooden_workbench"
+  },
+  "microscope": {
+   "old": "balance_scale"
+  },
+  "control_panel": {
+   "ind": "pressure_gauges"
+  },
+  "monitor_display": {
+   "sf": "holographic_display"
+  },
+  "hospital_bed": {
+   "old": "rustic_wooden_bed",
+   "jp": "futon_bedding"
+  },
+  "iv_stand": {
+   "ind": "glass_bottles",
+   "old": "herb_bundles"
+  },
+  "patient_monitor": {
+   "retro": "medicine_cabinet",
+   "ind": "medicine_cabinet",
+   "jpm": "medicine_cabinet"
+  },
+  "privacy_curtain": {
+   "jp": "byobu_screen",
+   "old": "heavy_curtain",
+   "fan": "heavy_curtain"
+  },
+  "washbasin": {
+   "jp": "wooden_bucket",
+   "sf": "stainless_worktable",
+   "old": "wooden_bucket",
+   "ant": "amphora_jar"
+  },
+  "toilet": {
+   "old": "wooden_bucket"
+  },
+  "bathtub": {
+   "jp": "hinoki_bath",
+   "old": "public_bath_tub",
+   "ant": "public_bath_tub",
+   "fan": "public_bath_tub",
+   "sf": "decon_shower"
+  },
+  "shower_head": {
+   "jp": "bath_stool_and_basin",
+   "ind": "wooden_bucket",
+   "old": "wooden_bucket"
+  },
+  "concrete_ramps": {
+   "old": "stone_steps"
+  },
+  "skyscrapers": {
+   "ind": "brick_buildings",
+   "old": "low_houses",
+   "sf": "holographic_display"
+  },
+  "control_console": {
+   "mod": "control_panel",
+   "ind": "pressure_gauges"
+  },
+  "large_windows": {
+   "sf": "round_window"
+  },
+  "sewing_machine": {
+   "jp": "fabric_rolls",
+   "old": "wooden_loom",
+   "fan": "wooden_loom"
+  },
+  "guitar_on_stand": {
+   "old": "harp"
+  },
+  "grand_piano": {
+   "old": "harp",
+   "ant": "harp",
+   "jp": "gong",
+   "fan": "harp"
+  },
+  "speaker_system": {
+   "ind": "gramophone",
+   "retro": "gramophone",
+   "jpm": "gramophone"
+  },
+  "bookshelf": {
+   "sf": "storage_lockers_sf"
+  },
+  "coat_rack": {
+   "jp": "kimono_display_stand"
+  },
+  "beer_mugs": {
+   "jp": "sake_barrel"
+  },
+  "dining_table": {
+   "jp": "chabudai_low_table",
+   "sf": "round_chrome_table"
+  },
+  "wooden_chair": {
+   "jp": "zabuton_cushion",
+   "sf": "plastic_chair"
+  },
+  "reading_table": {
+   "jp": "chabudai_low_table",
+   "sf": "round_chrome_table"
+  },
+  "conference_table": {
+   "jp": "chabudai_low_table"
+  },
+  "long_banquet_table": {
+   "jp": "chabudai_low_table",
+   "sf": "round_chrome_table"
+  },
+  "folding_table": {
+   "jp": "chabudai_low_table"
+  },
+  "chest_of_drawers": {
+   "jp": "tansu_chest",
+   "sf": "storage_lockers_sf"
+  },
+  "potted_plant": {
+   "jp": "bonsai_tree"
+  },
+  "wooden_floorboards": {
+   "sf": "metal_grating"
+  },
+  "plaster_wall": {
+   "sf": "metal_wall_panels"
+  },
+  "brick_wall": {
+   "sf": "metal_wall_panels",
+   "jp": "plaster_wall"
+  },
+  "stone_wall": {
+   "sf": "metal_wall_panels"
+  },
+  "exposed_beams": {
+   "sf": "pipes_and_valves"
+  },
+  "wooden_crate": {
+   "sf": "metal_cargo_case"
+  },
+  "wooden_workbench": {
+   "sf": "stainless_worktable"
+  },
+  "grain_sack": {
+   "sf": "metal_cargo_case"
+  },
+  "woven_basket": {
+   "sf": "storage_box"
+  },
+  "bronze_bell": {
+   "sf": "status_light_panel"
+  },
+  "sliding_door": {
+   "sf": "pressure_door"
+  },
+  "sideboard_cupboard": {
+   "jp": "tansu_chest",
+   "old": "supply_shelves",
+   "sf": "storage_lockers_sf"
+  },
+  "brass_chandelier": {
+   "jp": "andon_lantern",
+   "cn": "red_paper_lantern",
+   "sf": "led_strip_light"
+  }
+ }
+}

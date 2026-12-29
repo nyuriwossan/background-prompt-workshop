@@ -1,7 +1,10 @@
 "use client";
 
-import { ChangeEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
+import { ChoiceGroup, Section, Step, Toggle } from "./components/controls.tsx";
+import type { ChoiceItem } from "./components/controls.tsx";
 import { ViewDiagram } from "./components/view-diagram.tsx";
+import { StillsLoader } from "./components/stills/stills-loader.tsx";
 import { enforceExclusions, getAdvice } from "./lib/advisor.ts";
 import type { Advice } from "./lib/advisor.ts";
 import { basicMotifIds, createDefaultState, optionById, optionsForGroup, presetGroups, presets, sceneData, simpleData } from "./lib/background-data.ts";
@@ -19,6 +22,8 @@ import { designProfiles, eventById, eventGroups, eventMotifIds, eventThemes, fus
 // 保存キーは v1 から変えない（既存の保存を見失わないため）。中身は読み込み時に v2 へ移行する
 const DRAFT_KEY = "background_prompt_workshop_draft_v1";
 const SAVED_KEY = "background_prompt_workshop_saved_v1";
+/** どのモードを開いていたか。空間・シンプルの設計（DRAFT_KEY）の中身には混ぜない */
+const APP_MODE_KEY = "background_prompt_workshop_app_mode_v1";
 const BACKUP_KEY = "background_prompt_workshop_backup_before_v2";
 // v2.4 試験機能：比較の設定と実画像テストの記録（設計の保存・JSON書き出しとは分ける）
 const LAB_SETTINGS_KEY = "background_prompt_workshop_lab_settings_v1";
@@ -28,8 +33,6 @@ type LabDraft = { model: LabModel; person: PersonPrompt; personSlot: PersonSlot;
 /** NovelAIのキャラクタープロンプト欄に入れる人物の例（利用者の実画像比較で有望だったもの。工房の出力には入れない） */
 const CHARACTER_EXAMPLE = "boy, male focus, upper body, portrait";
 const emptyChecks = () => Object.fromEntries(labChecks.map((check) => [check.id, false])) as Record<LabCheckId, boolean>;
-
-type ChoiceItem = { id: string; label: string };
 
 function clone<T>(value: T): T { return structuredClone(value); }
 function getAtPath(source: unknown, path: string): unknown { return path.split(".").reduce((value: unknown, key) => (value as Record<string, unknown>)?.[key], source); }
@@ -57,47 +60,8 @@ const SWATCH: Record<string, string> = { white: "#ffffff", warm_gray: "#b9b2a8",
 /* 小さな部品                                                         */
 /* ------------------------------------------------------------------ */
 
-function Section({ title, summary, children, open = false, tone }: { title: string; summary?: string; children: ReactNode; open?: boolean; tone?: string }) {
-  return <details className={`section-card ${tone || ""}`} open={open}>
-    <summary><span className="section-heading"><strong>{title}</strong><small>{summary || "未設定（出力に入りません）"}</small></span><span className="chevron" aria-hidden>⌄</span></summary>
-    <div className="section-body">{children}</div>
-  </details>;
-}
-
-function ChoiceGroup({ label, options, value, onChange, multi = false, max, optional = false, disabled = {}, note }: {
-  label: string; options: ChoiceItem[]; value: string | string[]; onChange: (id: string) => void;
-  multi?: boolean; max?: number; optional?: boolean; disabled?: Record<string, string>; note?: string;
-}) {
-  const selected = Array.isArray(value) ? value : [value];
-  // 非活性の理由は、同じ理由ごとにまとめて下に出す（スマホでもホバーなしで読める）
-  const reasons = new Map<string, string[]>();
-  for (const item of options) if (disabled[item.id]) reasons.set(disabled[item.id], [...(reasons.get(disabled[item.id]) || []), item.label]);
-  return <fieldset className="choice-group"><legend>{label}{multi && max ? <span>{max}つまで</span> : optional ? <span>任意</span> : null}</legend>
-    {note && <p className="choice-note">{note}</p>}
-    <div className="chips">
-      {options.map((item) => {
-        const isSelected = selected.includes(item.id);
-        const isDisabled = Boolean(disabled[item.id]);
-        return <button key={item.id || "unset"} type="button" className={`chip ${isSelected ? "is-selected" : ""} ${item.id === "" ? "is-unset" : ""} ${isDisabled && isSelected ? "is-stale" : ""}`} aria-pressed={isSelected} disabled={isDisabled && !isSelected} title={disabled[item.id] || undefined} onClick={() => onChange(item.id)}>{item.label}{isSelected && <span aria-hidden>✓</span>}</button>;
-      })}
-    </div>
-    {[...reasons].map(([reason, names]) => <p key={reason} className="disabled-reason"><b>{names.join("・")}</b>：{reason}</p>)}
-  </fieldset>;
-}
-
 function AdviceCard({ advice, onApply }: { advice: Advice; onApply: (advice: Advice) => void }) {
   return <article className={`advice ${advice.kind}`}><span className="advice-icon" aria-hidden>{advice.kind === "warning" ? "!" : "+"}</span><div><strong>{advice.title}</strong><p>{advice.body}</p>{advice.patch && <button type="button" onClick={() => onApply(advice)}>{advice.actionLabel}</button>}</div></article>;
-}
-
-function Step({ index, title, summary, children, id }: { index: number; title: string; summary?: string; children: ReactNode; id?: string }) {
-  return <section className="step" id={id} aria-labelledby={`step-${index}`}>
-    <header className="step-head"><span className="step-index" aria-hidden>{index}</span><div><h2 id={`step-${index}`}>{title}</h2>{summary && <p>{summary}</p>}</div></header>
-    {children}
-  </section>;
-}
-
-function Toggle({ checked, onChange, children }: { checked: boolean; onChange: (value: boolean) => void; children: ReactNode }) {
-  return <label className="toggle"><input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} /><span className="toggle-track" aria-hidden /><span>{children}</span></label>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -111,6 +75,8 @@ export default function Home() {
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [saveName, setSaveName] = useState("");
   const [toast, setToast] = useState("");
+  /** 背景スチル一括生成を開いているか。false のときは従来どおり state.backgroundMode で切り替わる */
+  const [stillsMode, setStillsMode] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [presetGroup, setPresetGroup] = useState<PresetGroup>("recommended");
   const [placeQuery, setPlaceQuery] = useState("");
@@ -137,6 +103,7 @@ export default function Home() {
       }
       // 端末内の保存はマウント後にしか読めない（サーバー描画と一致させるため）ので、ここで反映する
       // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (localStorage.getItem(APP_MODE_KEY) === "stills") setStillsMode(true);
       if (draft) setState(enforceExclusions(migrateState(JSON.parse(draft))));
       if (stored) setSaved(migrateSavedList(JSON.parse(stored)));
       const labStored = localStorage.getItem(LAB_SETTINGS_KEY);
@@ -189,7 +156,12 @@ export default function Home() {
     next = setAtPath(next, "scene.place.category", category.id);
     return setAtPath(next, "scene.place.mainStage", id);
   });
+  const openMode = (stills: boolean) => {
+    setStillsMode(stills);
+    try { localStorage.setItem(APP_MODE_KEY, stills ? "stills" : "design"); } catch { /* 保存できなくても切り替えは続ける */ }
+  };
   const changeMode = (mode: BackgroundMode) => {
+    openMode(false);
     setState((current) => ({ ...current, backgroundMode: mode }));
     setPresetGroup("recommended");
   };
@@ -276,7 +248,7 @@ export default function Home() {
       } else {
         setState(enforceExclusions(imported.state)); setPresetGroup("recommended"); setToast("JSONの設計を開きました");
       }
-    } catch { setToast("読み込めないJSONです。書き出したファイルか確認してください"); }
+    } catch (error) { setToast(error instanceof Error && error.message === "stills" ? "「背景スチル一括生成」のJSONです。モードを切り替えて読み込んでください" : "読み込めないJSONです。書き出したファイルか確認してください"); }
     event.target.value = "";
   };
   const goToOutput = () => outputRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -421,15 +393,18 @@ export default function Home() {
     <div className="output-secondary"><button type="button" onClick={() => setSaveOpen(true)}>この設計を保存</button><button type="button" onClick={() => exportJson(false)}>JSONで書き出す</button></div>
   </div>;
 
-  return <div className={`app ${state.backgroundMode}`}>
+  const sceneActive = !stillsMode && state.backgroundMode === "scene", simpleActive = !stillsMode && state.backgroundMode === "simple";
+
+  return <div className={`app ${stillsMode ? "stills" : state.backgroundMode}`}>
     <header className="topbar"><div className="topbar-inner">
       <div className="brand"><span className="brand-mark" aria-hidden>景</span><div><strong>背景プロンプト工房</strong><small>Background Prompt Workshop</small></div></div>
-      <div className="header-actions"><span className="draft-status"><i /> 自動保存</span><button type="button" className="icon-button with-label" onClick={() => setLibraryOpen(true)}>保存一覧</button></div>
+      <div className="header-actions"><span className="draft-status"><i /> 自動保存</span>{!stillsMode && <button type="button" className="icon-button with-label" onClick={() => setLibraryOpen(true)}>保存一覧</button>}</div>
     </div></header>
 
     <main className="shell">
-      <section className="intro"><div><h1>背景を、<wbr />ひとつの場面として<wbr />設計する。</h1><p>場所を選び、どこから・何を見ているかを決めると、生成先に合わせた英語プロンプトに組み立てます。</p></div><div className="mode-switch" role="group" aria-label="背景形式"><button type="button" className={state.backgroundMode === "scene" ? "active" : ""} aria-pressed={state.backgroundMode === "scene"} onClick={() => changeMode("scene")}><span aria-hidden>⌂</span><strong>空間背景</strong><small>場所・見え方・光</small></button><button type="button" className={state.backgroundMode === "simple" ? "active" : ""} aria-pressed={state.backgroundMode === "simple"} onClick={() => changeMode("simple")}><span aria-hidden>◐</span><strong>シンプル背景</strong><small>色・柄・質感</small></button></div></section>
+      <section className="intro"><div><h1>背景を、<wbr />ひとつの場面として<wbr />設計する。</h1><p>{stillsMode ? "施設・天気・時間帯を選ぶと、すべての組み合わせの背景プロンプトを、日本語のタイトル付きで一度に作ります。" : "場所を選び、どこから・何を見ているかを決めると、生成先に合わせた英語プロンプトに組み立てます。"}</p></div><div className="mode-switch" role="group" aria-label="背景形式"><button type="button" className={sceneActive ? "active" : ""} aria-pressed={sceneActive} onClick={() => changeMode("scene")}><span aria-hidden>⌂</span><strong>空間背景</strong><small>場所・見え方・光</small></button><button type="button" className={simpleActive ? "active" : ""} aria-pressed={simpleActive} onClick={() => changeMode("simple")}><span aria-hidden>◐</span><strong>シンプル背景</strong><small>色・柄・質感</small></button><button type="button" className={stillsMode ? "active" : ""} aria-pressed={stillsMode} onClick={() => openMode(true)}><span aria-hidden>▦</span><strong>背景スチル一括生成</strong><small>施設×天気×時間帯をまとめて</small></button></div></section>
 
+      {stillsMode ? <StillsLoader /> : <>
       <section className="preset-strip" aria-label="プリセット">
         <div className="preset-heading"><strong>プリセットから始める</strong>
           <div className="reset-tools" role="group" aria-label={`${state.backgroundMode === "scene" ? "空間背景" : "シンプル背景"}をやり直す`}>
@@ -591,9 +566,10 @@ export default function Home() {
       </div>
 
       <aside className="output-column" aria-label="生成結果" ref={outputRef} id="output"><div className="step-head output-step"><span className="step-index" aria-hidden>4</span><div><h2>生成先を選んでコピー</h2></div></div>{outputCard}</aside></div>
+      </>}
     </main>
 
-    <nav className="mobile-dock" aria-label="操作"><button type="button" onClick={goToOutput}>出力を見る</button><button type="button" className="dock-primary" onClick={copyPrompt}>コピー</button><button type="button" onClick={() => setSaveOpen(true)}>保存</button></nav>
+    {!stillsMode && <nav className="mobile-dock" aria-label="操作"><button type="button" onClick={goToOutput}>出力を見る</button><button type="button" className="dock-primary" onClick={copyPrompt}>コピー</button><button type="button" onClick={() => setSaveOpen(true)}>保存</button></nav>}
 
     {(saveOpen || libraryOpen) && <div className="modal-layer" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) { setSaveOpen(false); setLibraryOpen(false); } }}>
       {saveOpen && <section className="modal" role="dialog" aria-modal="true" aria-labelledby="save-title"><button className="modal-close" onClick={() => setSaveOpen(false)} aria-label="閉じる">×</button><h2 id="save-title">この背景設計を保存</h2><p>英語文ではなく、あとで編集できる設計の状態を端末に保存します。</p><label>保存名<input autoFocus value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder={japaneseSummary(state)} /></label><button className="primary-button" type="button" onClick={saveDesign}>保存する</button></section>}

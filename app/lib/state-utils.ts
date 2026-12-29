@@ -260,6 +260,8 @@ export type ImportedJson = { kind: "design"; state: BackgroundState } | { kind: 
 /** 書き出しJSON（v1・v2）を読み取る。対応外なら Error を投げる */
 export function parseImportedJson(value: unknown): ImportedJson {
   if (!isObject(value) || (value.version !== 1 && value.version !== 2)) throw new Error("version");
+  // 背景スチル一括生成のJSON（v3.0〜）。中身の形が違うので、空の設計として開いてしまわないように止める
+  if (value.type === "background-workshop-stills") throw new Error("stills");
   if (value.type === "background-workshop-library" && Array.isArray(value.saved)) return { kind: "library", saved: migrateSavedList(value.saved) };
   if (isObject(value.state) && (value.state.version === 1 || value.state.version === 2)) return { kind: "design", state: migrateState(value.state) };
   throw new Error("schema");
