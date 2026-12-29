@@ -26,8 +26,8 @@ function ResultRow({ c, group, title, state, catalog, actions }: Shared & { c: C
     {editing && <div className="title-edit"><input value={state.titles[c.key] ?? title.text} onChange={(event) => actions.title(c.key, event.target.value)} aria-label="タイトルを編集" autoFocus /><small>{titleLength((state.titles[c.key] ?? title.text).trim())} / {TITLE_LIMIT}字</small></div>}
     {!title.valid && <p className="caution">{title.status.includes("too_long") && `ZETAの登録名（${TITLE_LIMIT}字以内）には使えない長さです。`}{title.status.includes("duplicate") && "ほかの件と同じタイトルです。"}</p>}
     <div className="row-actions">
-      <button type="button" onClick={() => actions.copy(title.text, title.valid ? "タイトルをコピーしました" : "コピーしました（登録名には使えないタイトルです）")}>タイトルをコピー</button>
       <button type="button" className="main" onClick={() => actions.copy(composeStill(c, group, state, catalog).positive, "英文をコピーしました")}>英文をコピー</button>
+      <button type="button" onClick={() => actions.copy(title.text, title.valid ? "タイトルをコピーしました" : "コピーしました（登録名には使えないタイトルです）")}>タイトルをコピー</button>
       <button type="button" onClick={() => setEditing((v) => !v)}>{editing ? "編集を閉じる" : "タイトルを直す"}</button>
       {title.manual && <button type="button" onClick={() => { actions.title(c.key, null); setEditing(false); }}>自動に戻す</button>}
     </div>

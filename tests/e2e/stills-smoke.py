@@ -93,13 +93,14 @@ with sync_playwright() as p:
     row.get_by_label("タイトルを編集").fill(group.locator(".row-title").nth(1).inner_text()); check(row.locator(".badge.bad").count() == 0, "自動の側が番号を付けて重複を避ける")
     page.screenshot(path=str(OUT / "s6-title.png")); row.get_by_label("タイトルを編集").fill("手で付けた書斎")
     page.locator(".output-tabs button", has_text="短縮版").tap(); short = row.locator(".prompt-box p").first.inner_text(); check(20 < len(short) < len(text), "短縮版に切り替わる")
-    page.locator(".mobile-dock .dock-primary").tap(); page.wait_for_timeout(150); allText = page.evaluate("navigator.clipboard.readText()"); check(allText.count("■ ") == 9 and "手で付けた書斎" in allText, "9件をまとめてコピー")
+    check(row.locator(".row-actions button").first.inner_text() == "英文をコピー", "個別の英文コピーが先頭"); check(not page.get_by_role("button", name="CSVで書き出す").is_visible(), "まとめて使う機能は、閉じた状態で置く")
+    page.locator("summary", has_text="まとめて使う").tap(); page.get_by_role("button", name="全文コピー").tap(); page.wait_for_timeout(150); allText = page.evaluate("navigator.clipboard.readText()"); check(allText.count("■ ") == 9 and "手で付けた書斎" in allText, "9件をまとめてコピー")
     for name, model in [("PIXAI", "タグ系モデル"), ("NovelAI", None)]:
         page.locator(".output-settings .chip", has_text=name).tap()
         if model: page.locator(".output-settings .chip", has_text=model).tap()
         check(row.locator(".prompt-box p").first.inner_text().startswith("no humans, scenery") and row.locator(".prompt-box.negative").count() == 1, f"{name}：タグとネガティブが出る {row.locator('.prompt-box').all_inner_texts()}")
     with page.expect_download() as d: page.get_by_role("button", name="CSVで書き出す").tap()
-    csv = pathlib.Path(d.value.path()).read_bytes().decode("utf-8"); check(csv.startswith("\ufeff") and csv.count("\r\n") == 10, "CSVに9件＋見出し")
+    csv = pathlib.Path(d.value.path()).read_bytes().decode("utf-8"); check(csv.startswith("\ufeff") and csv.count("\r\n") == 10 and "手で付けた書斎" in csv and d.value.suggested_filename == "background-stills.csv", "CSVに9件＋見出し")
     with page.expect_download() as d: page.get_by_role("button", name="JSONで書き出す").tap()
     saved = pathlib.Path(d.value.path()).read_text(); jsonPath = OUT / "stills.json"; jsonPath.write_text(saved); check(overflow() <= 0, "横はみ出しなし（結果）")
 

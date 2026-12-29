@@ -157,15 +157,17 @@ export function StillsMode({ catalog }: { catalog: Catalog }) {
           <button type="button" aria-pressed={state.outputStyle === "detailed"} className={state.outputStyle === "detailed" ? "active" : ""} onClick={() => patch({ outputStyle: "detailed" })}>詳細版<small>光の様子まで</small></button>
         </div>
         <p className="target-note">選んだ配置物は、どちらにも全部入ります。どの件も人物なしの背景として書きます。{!support.supported && "この生成先ではネガティブ欄を使わないため、「人物なし」を本文に入れています。"}</p>
-        <button type="button" className="primary-button" disabled={!plan.total} onClick={copyAll}>{plan.total ? `${plan.total}件をまとめてコピー` : "施設を選んでください"}</button>
-        <div className="output-secondary three"><button type="button" disabled={!plan.total} onClick={() => { download("background-stills.csv", store.toCsv(rows(), state, catalog), "text/csv;charset=utf-8"); setNotice({ text: `${plan.total}件をCSVに書き出しました` }); }}>CSVで書き出す</button><button type="button" onClick={() => { download("background-stills.json", store.exportStills(state), "application/json"); setNotice({ text: "設定をJSONに書き出しました" }); }}>JSONで書き出す</button><button type="button" onClick={() => importRef.current?.click()}>JSONを読み込む</button></div>
         {saveFailed && <p className="caution">端末への自動保存ができませんでした。残したいときはJSONで書き出してください。</p>}
       </div>
+      <Section title="まとめて使う" summary="全文コピー・CSV・JSON">
+        <p className="choice-note">全文コピーは、タイトル・英文・内容を全件つなげた文章です。ほかの生成AIへまとめて頼むときに使えます。</p>
+        <div className="output-secondary bulk"><button type="button" disabled={!plan.total} onClick={copyAll}>{plan.total ? `全文コピー（${plan.total}件）` : "全文コピー"}</button><button type="button" disabled={!plan.total} onClick={() => { download("background-stills.csv", store.toCsv(rows(), state, catalog), "text/csv;charset=utf-8"); setNotice({ text: `${plan.total}件をCSVに書き出しました` }); }}>CSVで書き出す</button><button type="button" onClick={() => { download("background-stills.json", store.exportStills(state), "application/json"); setNotice({ text: "設定をJSONに書き出しました" }); }}>JSONで書き出す</button><button type="button" onClick={() => importRef.current?.click()}>JSONを読み込む</button></div>
+      </Section>
       {invalid > 0 && <p className="caution title-summary">そのままZETAの登録名に使えるタイトルは{titles.size - invalid}件、直しが必要なものは{invalid}件です（{TITLE_LIMIT}字超過か重複）。</p>}
       {plan.groups.map((group, index) => <ResultGroup key={group.item.uid} group={group} titles={titles} initiallyOpen={index === 0} state={state} catalog={catalog} actions={{ copy, exclude: (keys, excluded) => change((s) => store.setExcluded(s, keys, excluded)), title: (key, text) => change((s) => store.setTitle(s, key, text)) }} />)}
     </aside></div>
 
-    <nav className="mobile-dock stills-dock" aria-label="操作"><div className="dock-count" role="status"><strong>{plan.total}件</strong><small>{plan.merged || plan.excluded ? counts.detail : `${active.length}施設`}</small></div><button type="button" onClick={() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>結果を見る</button><button type="button" className="dock-primary" disabled={!plan.total} onClick={copyAll}>全部コピー</button></nav>
+    <nav className="mobile-dock stills-dock" aria-label="操作"><div className="dock-count" role="status"><strong>{plan.total}件</strong><small>{plan.merged || plan.excluded ? counts.detail : `${active.length}施設`}</small></div><button type="button" className="dock-primary" disabled={!plan.total} onClick={() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>結果を見る</button></nav>
     <input ref={importRef} type="file" accept="application/json,.json" hidden onChange={importJson} />
     {notice && <div className="toast" role="status">{notice.text}{notice.undo && <button type="button" onClick={() => { setState(notice.undo!); setNotice(null); }}>元に戻す</button>}</div>}
   </div>;
