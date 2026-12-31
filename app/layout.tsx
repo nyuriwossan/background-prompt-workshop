@@ -21,5 +21,5 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#090d0c" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ja"><body>{children}</body></html>;
+  return <html lang="ja"><body>{children}<footer><p data-tool-terms="1.0">個人・商用利用OK／出力物の配布・販売OK／クレジット不要<br />ツール本体の無断改変・再配布・販売・転用は禁止<br /><a href="/terms.html">詳しい利用条件</a></p></footer></body></html>;
 }
